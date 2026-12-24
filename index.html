@@ -30,6 +30,10 @@
 
             res.records.forEach(record => {
                 const li = document.createElement("li");
+
+                li.textContent = "ABC";
+
+                list.appendChild(li);
             });
         })
         .catch(err => {
