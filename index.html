@@ -33,7 +33,8 @@
             });
         })
         .catch(err => {
-            
+            console.error(err);
+            document.getElementById("list").textContent = "データ取得に失敗しました";
         });
     </script>    
 </body>
