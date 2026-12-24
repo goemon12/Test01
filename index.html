@@ -30,13 +30,10 @@
 
             res.records.forEach(record => {
                 const li = document.createElement("li");
-
-                li.textContent = Object.entries(record, fields)
-                .map(([key, field]) => '${key}: ${field.value}')
-                .join(" / ");
-
-                list.appendChild(li);
             });
+        })
+        .catch(err => {
+            
         });
     </script>    
 </body>
