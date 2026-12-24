@@ -23,15 +23,6 @@
         const container = CloudKit.getDefaultContainer();
         const database = container.publicCloudDatabase;
 
-        database.performQuery({
-            recordType: "Trip"
-        }).then(res => {
-            const list = document.getElementById("list");
-        })
-        .catch(err => {
-            console.error(err);
-            document.getElementById("list").textContent = "データ取得に失敗しました";
-        });
     </script>    
 </body>
 </html>
