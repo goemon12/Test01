@@ -7,6 +7,8 @@
 </head>
 <body>
     <p id="msg1">This is Message.</p>
+    <h2>Trip一覧</h2>
+    <ul id="list"></ul>
     <script>
         CloudKit.configure({
             containers: [{
@@ -20,6 +22,22 @@
 
         const container = CloudKit.getDefaultContainer();
         const database = container.publicCloudDatabase;
+
+        database.performQuery({
+            recordType: "Trip"
+        }).then(res => {
+            const list = document.getElementById("list");
+
+            res.records.forEach(record => {
+                const li = document.createElement("li");
+
+                li.textContent = Object.entries(record, fields)
+                .map(([key, field]) => '${key}: ${field.value}')
+                .join(" / ");
+
+                list.appendChild(li);
+            });
+        });
     </script>    
 </body>
 </html>
