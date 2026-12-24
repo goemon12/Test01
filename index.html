@@ -3,11 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.apple-CloudKit.com/ck/2/CloudKit.js"></script>
 </head>
 <body>
     <p id="msg1">This is Message.</p>
     <script>
+        CloudKit.configure({
+            containers: [{
+                containerIdentifier: 'iCloud.jp.goemon.SharedRokou',
+                apiTokenAuth: {
+                    apiToken: '74dcb2be420bbb08699cb9cf04052cb832d6368e741194d6a1f2fb3b91aa28a2'
+                },
+                environment: 'development'
+            }]
+        });
 
+        const container = CloudKit.getDefaultContainer();
+        const database = container.publicCloudDatabase;
     </script>    
 </body>
 </html>
