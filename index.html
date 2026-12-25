@@ -32,8 +32,10 @@
                     resultsLimit: 100
                 });
                 console.log("OK!");
+                document.getElementById("msg1").innerHTML = "OK";
             } catch(error) {
                 console.error(error);
+                document.getElementById("msg1").innerHTML = "NG";
             }
         }
 
