@@ -25,6 +25,19 @@
         const container = CloudKit.getDefaultContainer();
         const database = container.publicCloudDatabase;
 
+        async function loadTrips() {            
+            try {
+                const response = await database.performQuery({
+                    recordType: "Trip",
+                    resultsLimit: 100
+                });
+                console.log("OK!");
+            } catch(error) {
+                console.error(error);
+            }
+        }
+
+        loadTrips();
     </script>    
 </body>
 </html>
