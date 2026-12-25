@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="https://cdn.apple-CloudKit.com/ck/2/CloudKit.js"></script>
+    <script src="https://cdn.apple-cloudkit.com/ck/2/cloudkit.js"
+        onload="console.log('CloudKit.js 読み込み成功')"
+        onerror="console.error('CloudKit.js 読み込み失敗')">
+    </script>
 </head>
 <body>
     <p id="msg1">This is Message.</p>
